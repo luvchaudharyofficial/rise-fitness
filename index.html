@@ -129,7 +129,7 @@ let dx=null;c.onpointerdown=e=>{dx=e.clientX;c.setPointerCapture(e.pointerId)};c
 
 // storage, checklist, log, timer
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const items=["Workout 1: upper","Workout 2: lower","Workout 3: upper","Workout 4: lower","Workout 5 (optional)","Posture routine on 5+ days","Protein at every meal on 5+ days","8+ hours sleep on 5+ nights","Added a rep or some weight","Logged weight and height"],done=get("rise-checks",{});
+const items=["Workout 1: upper","Workout 2: lower","Workout 3: upper","Workout 4: lower","Workout 5 (optional)","Posture routine on 5+ days","Ate regular, balanced meals and snacks","8+ hours sleep on 5+ nights","Added a rep or some weight","Recovered well and listened to my body"],done=get("rise-checks",{});
 for(let i=1;i<=26;i++)$("wk").add(new Option(`Week ${i}, month ${Math.min(6,Math.ceil(i/4.34))}`,i));
 $("wk").value=get("rise-week",1);
 function checks(){const w=$("wk").value,v=done[w]||[];$("checks").innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${v[i]?"checked":""}>${t}</label>`).join("");$("fill").style.width=v.filter(Boolean).length*10+"%"}
