@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rise: 6-month gym plan</title>
+<meta name="claude:search" content="A six-month beginner gym plan website with a dark minimalist look. Shows rotatable 3D exercise animations, a weekly training split, a weekly checklist, food and posture guidance and a progress log. A workout planner and fitness tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s:#0c0c0e;--l:#222228;--t:#f2f2f4;--m:#8b8b94;--a:#b9a4ff;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:300 16px/1.7 Outfit,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:0 24px}section{padding:72px 0;border-bottom:1px solid var(--l)}
+h1{font-size:clamp(46px,13vw,76px);line-height:1.02;font-weight:700;letter-spacing:-.03em;margin-bottom:24px}
+h2{font-size:30px;font-weight:500;line-height:1.2;margin-bottom:24px}h3{font-size:18px;font-weight:500}p,li{color:var(--m)}ul{padding-left:18px}
+.card{background:var(--s);border-radius:24px;padding:24px;margin-top:20px}
+button,select,input{font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:99px;padding:10px 18px}
+button{cursor:pointer}button.on{background:var(--a);border-color:var(--a);color:#000;font-weight:500}:focus-visible{outline:2px solid var(--a)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border-radius:20px;padding:18px 20px;margin-top:14px}
+.ex span{color:var(--m);font-size:14px;display:block}.ex b{font-weight:500}.ex i{font-style:normal;color:var(--a);white-space:nowrap}
+dialog{background:#000;color:var(--t);border:1px solid var(--l);border-radius:28px;width:min(600px,96vw);max-height:94vh;padding:20px}
+dialog::backdrop{background:#000d}canvas{width:100%;aspect-ratio:1;display:block;touch-action:none;background:var(--s);border-radius:20px;margin:16px 0}
+input[type=range]{width:100%;padding:0;accent-color:var(--a);border:0}
+label.c{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--l)}label.c input{width:22px;height:22px;accent-color:var(--a);flex:none}
+.bar{height:6px;background:var(--l);border-radius:9px;margin:16px 0}.bar div{height:100%;background:var(--a);border-radius:9px;width:0}
+input.n{width:130px}
+button{min-height:48px;touch-action:manipulation;transition:transform .1s}button:active{transform:scale(.95)}body{padding-bottom:90px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#000;border-top:1px solid var(--l);padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}nav a{color:var(--t);text-decoration:none;padding:12px}
+.bar{display:none}#ring{width:120px;height:120px;border-radius:50%;margin:20px 0;display:grid;place-items:center;font-size:24px}
+#heat{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:20px 0}#heat i{aspect-ratio:1;border-radius:8px;background:var(--l)}#heat i.on{background:var(--a)}
+#time{font-size:44px;font-weight:500}svg{width:100%;height:auto;margin-top:16px}
+</style></head><body><main>
+
+<section><h1>Build strength, confidence and healthy habits over six months.</h1><p>Four gym days, one optional fifth. Simple lifts, enough food, good sleep.</p>
+<div class="card"><h3>The truth about height</h3><p>No exercise lengthens your bones. If your growth plates are still open, sleep and food help you reach your natural height. Posture work can help you stand taller, but it adds no bone length. Lifting with good form does not stunt growth.</p></div></section>
+
+<section><h2>Your six months</h2>
+<div class="card"><h3>Months 1–2: learn</h3><p>3 sets of 10–12. Light weight, perfect form. Stop with 3 reps left in the tank.</p></div>
+<div class="card"><h3>Months 3–4: build</h3><p>3–4 sets of 8–10. Add weight when every set hits 10 clean reps. Leave 2 reps in the tank.</p></div>
+<div class="card"><h3>Months 5–6: shape</h3><p>4 sets of 8–12 on big lifts, extra side delts and arms. Leave 1–2 reps.</p></div>
+<p style="margin-top:24px">Weeks 9, 17 and 25 are easy weeks: same moves, half the sets.</p></section>
+
+<section id="warm"><h2>Warm up first</h2><p>Do each for 40 seconds. Tap to watch.</p><div id="wlist"></div></section>
+<section id="tall"><h2>Stand tall</h2><p>Posture and mobility. It helps you stand straighter, but does not lengthen bones.</p><div id="tlist"></div></section>
+<section id="train"><h2>Training week</h2><div class="row" id="tabs"></div><div id="list"></div>
+<p style="margin-top:24px">Before each session: 5 minutes of brisk walking, arm circles, leg swings, then 2 light sets of the first lift. Rest 90 seconds between sets.</p>
+<div class="card"><p>Rest timer</p><div id="time">90 s</div><div class="row"><button id="go">Start</button><button id="stop">Reset</button><button id="more">+30 s</button></div></div></section>
+
+<section id="check"><h2>Weekly checklist</h2><select id="wk" aria-label="Week"></select><div class="bar"><div id="fill"></div></div><div id="ring"></div><div id="checks"></div><div class="row" style="margin-top:20px"><button data-r="week">Reset this week</button></div></section>
+
+<section><h2>Eat to grow</h2><ul><li>Eat regular, balanced meals and snacks that support your activity, energy and recovery. Avoid forcing extra food or following restrictive diets.</li><li>Include a variety of foods across the day: dal, paneer, soya chunks, eggs, chicken, fish, curd, grains, fruit and vegetables. You do not need to count grams or track every meal.</li><li>Roti, rice, oats, potatoes and fruit fuel training. Add nuts or peanut butter.</li><li>Do not use the scale as a measure of your progress. Focus on learning good technique, feeling well and recovering.</li><li>No steroids or "height growth" pills. Supplements are optional. Ask a doctor first, especially under 18.</li></ul></section>
+
+<section><h2>Sleep and posture</h2><p>Sleep 8–10 hours. Muscle is built while you recover.</p><div class="card"><h3>8-minute daily posture routine</h3><ul><li>Wall angels, 2 × 10</li><li>Chin tucks, 2 × 10</li><li>Doorway chest stretch, 2 × 30 s</li><li>Hip flexor stretch, 30 s each side</li><li>Dead hang, 3 × 20 s</li></ul></div></section>
+
+<section id="music"><h2>Music</h2><p>Play songs from your phone. They keep playing while you use this page.</p><label class="ex" style="cursor:pointer"><b>Choose songs</b><input id="files" type="file" accept="audio/*" multiple style="width:180px"></label><p id="now" style="margin:16px 0">No song selected.</p><audio id="player" controls style="width:100%"></audio><div class="row" style="margin-top:14px"><button id="prev">Previous</button><button id="next">Next</button><button id="end">Stop</button></div><div id="songs"></div></section>
+<section id="track"><h2>Progress tracker</h2><h3 id="streak"></h3><div id="heat" aria-label="Active days, last 28"></div><p>Use this section only if it is helpful; measurements are optional and are not needed to track strength or skill.</p><div class="row" style="margin-top:16px"><input class="n" id="kg" type="number" inputmode="decimal" placeholder="Weight kg"><input class="n" id="cm" type="number" inputmode="decimal" placeholder="Height cm"><button id="add">Save entry</button></div><div id="graph"></div><div id="log"></div><div class="row" style="margin-top:20px"><button data-r="entry">Delete last entry</button><button data-r="today">Reset today's sets</button><button data-r="all">Reset everything</button></div></section>
+
+<section style="border:0"><h2>Stay safe</h2><p>Stop for sharp pain, dizziness or chest pain. Ask a trainer to check your first few sessions. No one-rep max attempts in the first six months. If you have a medical condition, see a doctor before starting.</p></section>
+<section style="border:0"><h2>Before you use Rise</h2><p>Rise is general fitness information, not medical advice or personal coaching. Results differ from person to person, and no height increase is promised. The 3D figures are simplified guides, so ask a qualified trainer to check your form. If you are under 18, get guidance from a qualified trainer and parent or guardian. Use age-appropriate training, avoid max-effort lifting, and do not use this plan as a way to change your body size or height.</p><h3 style="margin-top:24px">Privacy</h3><p>Your checklist, sets and measurements are saved only in this browser. Clearing browser data deletes them. Fonts load from Google Fonts.</p></section>
+</main>
+<nav><a href="#warm">Warm up</a><a href="#train">Train</a><a href="#check">Check</a><a href="#music">Music</a><a href="#track">Progress</a></nav>
+
+<dialog id="dlg"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="name"></h3><button id="x">Close</button></div>
+<canvas id="cv" width="900" height="900" aria-label="3D exercise preview. Drag to rotate."></canvas>
+<p id="phase" style="color:var(--t)"></p><input type="range" id="scrub" min="0" max="100" aria-label="Move through the rep">
+<div class="row" style="margin:14px 0"><button id="play">Pause</button><button data-v="90">Side</button><button data-v="0">Front</button><button data-v="40">Angle</button></div>
+<div class="row" style="margin-bottom:14px"><button id="speed">Speed 1×</button><button id="set">Set done</button><button id="unset">Undo set</button></div><p id="sets"></p><p>Red shows the main working muscles.</p><ul id="cues"></ul></dialog>
+
+<script>
+const $=i=>document.getElementById(i);
+const stand=(o={})=>({h:[.93,0],t:3,H:[.27,.9,.03],F:[.12,.05,0],...o});
+// name, muscles, sets, start label, end label, pose A, pose B, options, cues
+const E={
+squat:["Goblet squat","Thighs, glutes","3 × 10","Stand tall","Bottom",stand({H:[.08,1.3,.2],F:[.17,.05,0]}),{h:[.5,-.22],t:35,H:[.08,.8,.31],F:[.17,.05,0]},{p:"db1",e:[.5,-1,0],k:[.3,0,1]},["Feet shoulder width, toes slightly out","Sit hips back and down, knees follow toes","Chest up, heels flat"]],
+rdl:["Romanian deadlift","Hamstrings, glutes","3 × 10","Stand tall","Hinged",stand({H:[.24,.9,.1]}),{h:[.86,-.24],t:75,H:[.24,.45,.26],F:[.12,.05,0]},{p:"db"},["Push hips back, knees only slightly bent","Back flat, weights close to legs","Stop when hamstrings stretch"]],
+lunge:["Split squat","Thighs, glutes","3 × 8 each","Top","Bottom",{h:[.82,-.25],t:4,H:[.27,.78,-.2],F:[.12,.05,.1],F2:[.12,.09,-.65]},{h:[.55,-.25],t:8,H:[.27,.52,-.2],F:[.12,.05,.1],F2:[.12,.09,-.68]},{p:"db",k2:[0,-.3,1]},["Long stance, hips facing forward","Drop straight down, back knee near floor","Push through the front heel"]],
+bench:["Bench press","Chest, triceps","3 × 10","Arms straight","Bar at chest",{h:[.55,.15],t:-90,H:[.34,1.12,-.36],F:[.27,.05,.6]},{h:[.55,.15],t:-90,H:[.4,.67,-.26],F:[.27,.05,.6]},{p:"bar",bench:1,e:[1,-.4,.4],k:[.2,1,0]},["Shoulder blades pinched, feet planted","Lower to mid chest, elbows about 45° out","Always use a spotter or safety pins"]],
+push:["Push-up","Chest, arms, core","3 × max clean","Top","Bottom",{h:[.4,-.08],t:67,H:[.3,.03,.43],F:[.12,.05,-.9]},{h:[.14,-.02],t:84,H:[.3,.03,.43],F:[.12,.05,-.9]},{e:[.7,0,-1],k:[0,-1,0]},["One straight line from head to heels","Hands under shoulders, elbows angled back","Too hard? Put your hands on a bench"]],
+ohp:["Shoulder press","Shoulders, triceps","3 × 10","At shoulders","Overhead",stand({H:[.3,1.5,.12]}),stand({H:[.22,2.04,0]}),{p:"db",e:[1,-.5,.5]},["Squeeze glutes, ribs down","Press up until arms are straight","Do not arch the lower back"]],
+pull:["Lat pulldown","Back, biceps","3 × 10","Arms up","Bar to chest",{h:[.52,0],t:-10,H:[.4,1.6,0],F:[.16,.05,.45]},{h:[.52,0],t:-14,H:[.35,1.07,.06],F:[.16,.05,.45]},{p:"bar",seat:1,cable:1,e:[1,-1,-.3],k:[0,1,0]},["Pull elbows down toward ribs","Bar to upper chest, never behind the neck","No swinging"]],
+row:["Bent-over row","Mid back, lats","3 × 10","Arms long","Pull to belly",{h:[.85,-.2],t:60,H:[.25,.56,.3],F:[.13,.05,0]},{h:[.85,-.2],t:60,H:[.27,.91,.07],F:[.13,.05,0]},{p:"bar",e:[.2,.3,-1]},["Hinge and hold your back flat","Drive elbows back to your hips","Keep the torso still"]],
+raise:["Lateral raise","Side shoulders","3 × 12","By sides","Shoulder height",stand(),stand({H:[.76,1.45,.08]}),{p:"db",arc:1,e:[0,1,-.5]},["Soft bend in the elbows","Lift out to shoulder height, no higher","Light weight, slow lowering"]],
+curl:["Dumbbell curl","Biceps","3 × 12","Arms down","Curled",stand(),stand(),{p:"db",fa:[5,140]},["Elbows stay by your sides","Curl without leaning back","Lower for 2 seconds"]],
+tri:["Triceps pushdown","Triceps","3 × 12","Elbows bent","Arms straight",stand({t:8}),stand({t:8}),{p:"bar",cable:1,fa:[100,10]},["Pin elbows to your ribs","Only the forearms move","Straighten fully, then return slowly"]],
+bridge:["Glute bridge","Glutes","3 × 12","Hips down","Hips up",{h:[.1,.04],t:-90,H:[.3,.06,.05],F:[.14,.05,.55]},{h:[.36,.04],t:-118,H:[.3,.06,.05],F:[.14,.05,.55]},{k:[0,1,0],e:[1,0,0]},["Feet flat, knees bent","Lift hips until knees, hips, shoulders line up","Squeeze for 1 second"]],
+calf:["Calf raise","Calves","3 × 15","Heels down","On toes",stand(),stand({h:[1.01,.03],H:[.27,.98,.06],F:[.12,.13,.03]}),{p:"db",toe:1},["Rise high onto the balls of your feet","Pause at the top","Lower slowly"]],
+plank:["Plank","Core","3 × 30 s","Hold","Keep breathing",{h:[.22,-.03],t:79,H:[.2,.04,.8],F:[.12,.05,-.9]},{h:[.23,-.03],t:79,H:[.2,.04,.8],F:[.12,.05,-.9]},{e:[0,-1,-.3],k:[0,-1,0]},["Elbows under shoulders","Squeeze glutes and abs","Do not let hips sag"]],
+hang:["Dead hang","Grip, shoulders","3 × 20 s","Relaxed hang","Shoulders pulled down",{h:[1.13,0],t:0,H:[.3,2.25,0],F:[.1,.3,-.08]},{h:[1.17,0],t:0,H:[.3,2.25,0],F:[.1,.34,-.08]},{p:"rig",e:[1,0,0]},["Grip just wider than shoulders","Breathe and relax your legs","Step down, do not jump"]]};
+const D=[["Mon: upper","bench row ohp pull raise curl tri"],["Tue: lower","squat rdl lunge calf plank"],["Thu: upper","push pull ohp row raise curl tri"],["Fri: lower","squat bridge lunge rdl calf plank"],["Sat: optional","hang push raise bridge plank"]];
+function day(i){[...$("tabs").children].forEach((b,j)=>b.className=i==j?"on":"");$("list").innerHTML=D[i][1].split(" ").map(k=>`<button class="ex" data-k="${k}"><div><b>${E[k][0]}</b><span>${E[k][1]}</span></div><i>${E[k][2]}</i></button>`).join("")}
+D.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d[0];b.onclick=()=>day(i);$("tabs").append(b)});day(0);
+
+// 3D
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),len=a=>Math.hypot(...a),norm=a=>mul(a,1/(len(a)||1)),mix=(a,b,f)=>a+(b-a)*f,mv=(a,b,f)=>a.map((v,i)=>mix(v,b[i],f));
+function ik(r,T,a,b,p){const d=Math.min(len(sub(T,r)),a+b-.001),u=norm(sub(T,r)),x=(a*a-b*b+d*d)/(2*d),dot=p[0]*u[0]+p[1]*u[1]+p[2]*u[2],v=norm(sub(p,mul(u,dot)));return[add(add(r,mul(u,x)),mul(v,Math.sqrt(Math.max(0,a*a-x*x)))),add(r,mul(u,d))]}
+const c=$("cv"),g=c.getContext("2d");let rate=1,cur,f=0,yaw=1.57,playing=true,clock=0,last=0,cy=1,sc=380;
+function pose(k,f){const[,,,,,A,B,o]=E[k],h=mv(A.h,B.h,f),t=mix(A.t,B.t,f)*Math.PI/180,dir=[0,Math.cos(t),Math.sin(t)],hip=[0,...h],neck=add(hip,mul(dir,.55)),J={hip,neck,head:add(add(neck,mul(dir,.21)),[0,0,mix(A.nk||0,B.nk||0,f)]),s:[]};
+for(const s of[1,-1]){const m=v=>[v[0]*s,v[1],v[2]],sh=add(neck,[.21*s,0,0]),hp=add(hip,[.11*s,0,0]),F=m(s<0&&A.F2?mv(A.F2,B.F2,f):mv(A.F,B.F,f));let H=m(mv(A.H,B.H,f)),arm;
+if(o.ab||o.circ){const q=o.ab?mix(...o.ab,f)*Math.PI/180:Math.PI/2,w=f*6.283,H2=o.ab?add(sh,[s*.57*Math.sin(q),-.57*Math.cos(q),0]):add(sh,[s*.55,.14*Math.sin(w),.14*Math.cos(w)]);arm=[mv(sh,H2,.52),H2]}else if(o.fa){const el=add(sh,[.04*s,-.295,o.cable?.04:0]),q=mix(...o.fa,f)*Math.PI/180;arm=[el,add(el,[.01*s,-.28*Math.cos(q),.28*Math.sin(q)])]}
+else{if(o.arc){const a=sub(m(A.H),sh),b=sub(m(B.H),sh);H=add(sh,mul(norm(mv(a,b,f)),mix(len(a),len(b),f)))}arm=ik(sh,H,.3,.28,m(o.e||[.4,0,-1]))}
+const leg=ik(hp,F,.45,.45,m((s<0&&o.k2)||o.k||[0,0,1]));
+let toe=add(leg[1],[0,-.02,.16]);if(o.toe)toe=[toe[0],.03,.16];if(Math.abs(A.t)>60&&A.F[2]<-.5)toe=add(leg[1],[0,-.04,.04]);
+J.s.push({sh,el:arm[0],ha:arm[1],hp,kn:leg[0],an:leg[1],toe})}return J}
+function draw(){const o=E[cur][7],J=pose(cur,f),L=[],Y=Math.cos(yaw),S=Math.sin(yaw);
+const P=p=>{const x=p[0]*Y-p[2]*S,z=p[0]*S+p[2]*Y,y=p[1]-cy,k=4/(4-z);return[450+x*sc*k,470-(y-z*.12)*sc*k,z,k]};
+const line=(a,b,w,col,bias=0)=>{const p=P(a),q=P(b);L.push([(p[2]+q[2])/2+bias,()=>{g.strokeStyle=col;g.lineWidth=w*sc*(p[3]+q[3])/2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}])};
+g.clearRect(0,0,900,900);g.lineCap="round";
+for(let i=-4;i<=4;i++){line([i*.3,0,-1.2],[i*.3,0,1.2],.004,"#2a2a32",-9);line([-1.2,0,i*.3],[1.2,0,i*.3],.004,"#2a2a32",-9)}
+const body="#d9d9e2",far="#6f6f7d";
+const M=MU[cur]||"",hi=(x,c)=>M.includes(x)?"#ff6b81":c;
+J.s.forEach((s,i)=>{const col=i?far:body;line(s.sh,s.el,.085,hi("a",col));line(s.el,s.ha,.07,col);line(s.hp,s.kn,.12,hi("t",col));line(s.kn,s.an,.09,hi("c",col));line(s.an,s.toe,.07,col);line(s.sh,J.neck,.1,hi("s",col));line(s.hp,J.hip,.12,hi("g",col));
+if(o.p=="db")line(add(s.ha,[0,0,-.1]),add(s.ha,[0,0,.1]),.09,"#b9a4ff",.02)});
+line(J.hip,J.neck,.21,hi("b","#a9a9b6"));if(o.wall)line([0,.1,-.2],[0,2.1,-.2],.06,"#44364f",-.5);line(J.head,J.head,.2,body);
+const[a,b]=J.s.map(s=>s.ha);
+if(o.p=="db1"){const m=mv(a,b,.5);line(add(m,[0,-.09,.03]),add(m,[0,.08,.03]),.13,"#b9a4ff",.05)}
+if(o.p=="bar"){const m=mv(a,b,.5),w=cur=="tri"?.3:.68;line(add(m,[w,0,0]),add(m,[-w,0,0]),.035,"#b9a4ff",.03);if(w>.5&&!o.cable)for(const s of[1,-1])line(add(m,[s*.62,-.11,0]),add(m,[s*.62,.11,0]),.06,"#b9a4ff");if(o.cable)line(m,[0,2.4,cur=="tri"?m[2]:0],.008,"#777")}
+if(o.p=="rig"){line([-.7,2.25,0],[.7,2.25,0],.045,"#b9a4ff");for(const x of[-.7,.7])line([x,0,0],[x,2.25,0],.04,"#44444e")}
+if(o.bench){line([0,.42,-.75],[0,.42,.25],.13,"#44364f",-.3);for(const z of[-.65,.15])line([0,0,z],[0,.4,z],.06,"#333",-.4)}
+if(o.seat){line([0,.4,-.12],[0,.4,.12],.14,"#44364f",-.3);line([0,0,0],[0,.38,0],.06,"#333",-.4)}
+L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]())}
+function label(){const e=E[cur];$("phase").textContent=f<.1?"Position: "+e[3]:f>.9?"Position: "+e[4]:"Moving, slow and controlled"}
+function tick(ts){if(!$("dlg").open)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+if(playing){clock=(clock+dt*rate)%6;const u=clock<1?0:clock<3?(clock-1)/2:clock<4?1:1-(clock-4)/2;f=u*u*(3-2*u);$("scrub").value=f*100}
+draw();label();requestAnimationFrame(tick)}
+function setPlay(v){playing=v;$("play").textContent=v?"Pause":"Play"}
+$("list").onclick=e=>{const b=e.target.closest(".ex");if(!b)return;cur=b.dataset.k;const e2=E[cur];$("name").textContent=e2[0];$("cues").innerHTML=e2[8].map(x=>`<li>${x}</li>`).join("");
+const low=["push","plank","bridge","bench","cobra"].includes(cur);cy=low?.5:cur=="hang"?1.2:1.05;sc=low?420:cur=="hang"||cur=="ohp"||cur=="pull"?310:370;yaw=low?1.57:.8;clock=0;f=0;setPlay(!matchMedia("(prefers-reduced-motion: reduce)").matches);$("dlg").showModal();requestAnimationFrame(tick)};
+$("x").onclick=()=>$("dlg").close();$("play").onclick=()=>setPlay(!playing);
+$("scrub").oninput=e=>{setPlay(false);f=e.target.value/100};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>yaw=b.dataset.v*Math.PI/180);
+let dx=null;c.onpointerdown=e=>{dx=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(dx!==null){yaw+=(e.clientX-dx)*.012;dx=e.clientX}};c.onpointerup=c.onpointercancel=()=>dx=null;
+
+// storage, checklist, log, timer
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const items=["Workout 1: upper","Workout 2: lower","Workout 3: upper","Workout 4: lower","Workout 5 (optional)","Posture routine on 5+ days","Ate regular, balanced meals and snacks","8+ hours sleep on 5+ nights","Added a rep or some weight","Recovered well and listened to my body"],done=get("rise-checks",{});
+for(let i=1;i<=26;i++)$("wk").add(new Option(`Week ${i}, month ${Math.min(6,Math.ceil(i/4.34))}`,i));
+$("wk").value=get("rise-week",1);
+function checks(){const w=$("wk").value,v=done[w]||[];$("checks").innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${v[i]?"checked":""}>${t}</label>`).join("");$("fill").style.width=v.filter(Boolean).length*10+"%"}
+$("wk").onchange=()=>{put("rise-week",+$("wk").value);checks()};
+$("checks").onchange=e=>{const w=$("wk").value;(done[w]=done[w]||[])[e.target.dataset.i]=e.target.checked;put("rise-checks",done);$("fill").style.width=done[w].filter(Boolean).length*10+"%"};checks();
+const log=get("rise-log",[]),show=()=>$("log").innerHTML=log.slice(-8).reverse().map(r=>`<p>${r.d}: ${r.k||"–"} kg, ${r.c||"–"} cm</p>`).join("")||"<p>No entries yet.</p>";show();
+$("add").onclick=()=>{const k=+$("kg").value,c=+$("cm").value;if(!k&&!c)return;log.push({d:new Date().toLocaleDateString(),k,c});put("rise-log",log);$("kg").value=$("cm").value="";show()};
+let left=90,tm=null;
+const time=()=>{$("time").textContent=left>0?left+" s":"Go!";$("go").textContent=tm?"Pause":"Start"},halt=()=>{clearInterval(tm);tm=null},run=()=>{halt();if(left<=0)left=90;tm=setInterval(()=>{if(--left<=0){halt();navigator.vibrate&&navigator.vibrate(300)}time();sets()},1000);time()};
+$("go").onclick=()=>{tm?halt():run();time()};$("stop").onclick=()=>{halt();left=90;time()};$("more").onclick=()=>{left=Math.max(left,0)+30;time()};
+const P=(n,m,d,a,b,A,B,o,c)=>[n,m,d,a,b,A,B,o,c];
+Object.assign(E,{
+march:P("March in place","Legs, heart rate","40 s","Right knee up","Left knee up",stand({F:[.12,.45,.22],F2:[.12,.05,0]}),stand({F:[.12,.05,0],F2:[.12,.45,.22]}),{},["Stand tall, lift knees to a comfortable height"]),
+jacks:P("Jumping jacks","Whole body","40 s","Closed","Open",stand(),stand({h:[.89,0],F:[.4,.05,0]}),{ab:[8,170]},["Land softly","Step side to side if jumping is uncomfortable"]),
+circles:P("Arm circles","Shoulders","40 s","Circle","Circle",stand(),stand(),{circ:1},["Small circles first, then bigger"]),
+swing:P("Leg swings","Hips","20 s each leg","Forward","Back",stand({F:[.12,.25,.5],F2:[.12,.05,0]}),stand({F:[.12,.2,-.45],F2:[.12,.05,0]}),{},["Hold a wall for balance","Swing gently"]),
+airsq:P("Bodyweight squat","Thighs, glutes","40 s","Stand","Squat",stand({H:[.2,1.4,.5]}),{h:[.5,-.22],t:35,H:[.2,.95,.6],F:[.17,.05,0]},{k:[.3,0,1]},["Hips back, heels down"]),
+angels:P("Wall angels","Upper back","2 × 10","Elbows low","Arms high",stand({t:0,H:[.45,1.52,-.08]}),stand({t:0,H:[.24,2.03,-.08]}),{e:[1,-.6,0],wall:1},["Back against the wall","Slide only as far as comfortable"]),
+chin:P("Chin tucks","Neck posture","2 × 10","Relaxed","Tucked",stand({t:0,nk:.09}),stand({t:0,nk:-.02}),{},["Glide your head straight back","Keep eyes level"]),
+cobra:P("Cobra stretch","Chest, abs","3 × 20 s","Lying","Chest lifted",{h:[.12,0],t:90,H:[.25,.03,.45],F:[.12,.07,-.88]},{h:[.12,0],t:50,H:[.25,.03,.45],F:[.12,.07,-.88]},{e:[.6,.3,-1],k:[0,-1,0]},["Keep hips down","Stop if your lower back hurts"]),
+flexor:P("Hip flexor stretch","Front of hip","30 s each side","Start","Shift forward",{h:[.52,-.22],t:0,H:[.2,.62,.05],F:[.12,.05,.25],F2:[.12,.08,-.75]},{h:[.48,-.12],t:0,H:[.2,.6,.1],F:[.12,.05,.25],F2:[.12,.08,-.75]},{k2:[0,-1,.3]},["Squeeze the back glute","Move gently forward"])});
+const MU={squat:"tg",rdl:"tg",lunge:"tg",bench:"ba",push:"ba",ohp:"sa",pull:"ba",row:"b",raise:"s",curl:"a",tri:"a",bridge:"g",calf:"c",plank:"b",hang:"s",march:"t",circles:"s",swing:"g",airsq:"tg",angels:"sb",cobra:"b",flexor:"g"};
+const card=k=>`<button class="ex" data-k="${k}"><div><b>${E[k][0]}</b><span>${E[k][1]}</span></div><i>${E[k][2]}</i></button>`;
+for(const[id,keys]of[["wlist","march jacks circles swing airsq"],["tlist","angels chin cobra flexor hang"]]){$(id).innerHTML=keys.split(" ").map(card).join("");$(id).onclick=$("list").onclick}
+const days=get("rise-days",{}),today=()=>new Date().toLocaleDateString();
+function sets(){const n=(days[today()]||{})[cur]||0;$("sets").textContent=`Sets done today: ${n}`+(tm?`. Rest ${left} s`:"")}
+function heat(){let h="",s=0,open=true;for(let i=0;i<28;i++){const d=new Date();d.setDate(d.getDate()-i);const on=Object.values(days[d.toLocaleDateString()]||{}).some(v=>v>0);h=`<i class="${on?"on":""}" title="${d.toDateString()}"></i>`+h;if(open&&on)s++;else if(i)open=false}$("heat").innerHTML=h;$("streak").textContent=`${s} day streak. Last 28 days:`}
+function change(n){const d=days[today()]=days[today()]||{};d[cur]=Math.max(0,(d[cur]||0)+n);put("rise-days",days);sets();heat()}
+$("set").onclick=()=>{left=90;run();change(1)};$("unset").onclick=()=>{halt();left=90;time();change(-1)};
+document.addEventListener("click",e=>{if(e.target.closest(".ex"))sets()});
+$("speed").onclick=()=>{rate=rate==1?.5:1;$("speed").textContent=`Speed ${rate}×`};
+function ring(){const p=(done[$("wk").value]||[]).filter(Boolean).length*10;$("ring").style.background=`radial-gradient(#000 62%,#0000 63%),conic-gradient(var(--a) ${p}%,var(--l) 0)`;$("ring").textContent=p+"%"}
+$("wk").addEventListener("change",ring);$("checks").addEventListener("change",ring);
+function graph(){$("graph").innerHTML=[["k","Optional progress note"],["c","Wellbeing note"]].map(([key,name])=>{const v=log.map(r=>r[key]).filter(Boolean).slice(-26);if(v.length<2)return`<p>${name} graph appears after 2 entries.</p>`;const lo=Math.min(...v),r=Math.max(...v)-lo||1;return`<p>${name}: ${v[0]} to ${v.at(-1)}</p><svg viewBox="0 0 300 100"><polyline fill="none" stroke="#b9a4ff" stroke-width="3" points="${v.map((y,i)=>`${5+i*290/(v.length-1)},${90-(y-lo)/r*80}`).join(" ")}"/></svg>`}).join("")}
+$("add").addEventListener("click",graph);
+let armed=null;document.querySelectorAll("[data-r]").forEach(b=>{const label=b.textContent;b.onclick=()=>{if(armed!==b){armed=b;b.textContent="Tap again to confirm";setTimeout(()=>{b.textContent=label;if(armed===b)armed=null},3000);return}armed=null;b.textContent=label;const r=b.dataset.r;if(r=="week"||r=="all"){if(r=="all")for(const k in done)delete done[k];else delete done[$("wk").value];put("rise-checks",done);checks();ring()}if(r=="today"||r=="all"){if(r=="all")for(const k in days)delete days[k];else delete days[today()];put("rise-days",days);heat()}if(r=="entry"||r=="all"){r=="all"?log.length=0:log.pop();put("rise-log",log);show();graph()}}});
+time();heat();ring();graph();
+let list=[],at=0;const au=$("player");
+function song(i){if(!list.length)return;at=(i+list.length)%list.length;URL.revokeObjectURL(au.src);au.src=URL.createObjectURL(list[at]);$("now").textContent="Playing: "+list[at].name;au.play().catch(()=>{})}
+$("files").onchange=e=>{list=[...e.target.files];$("songs").textContent="";list.forEach((f,i)=>{const b=document.createElement("button");b.className="ex";b.textContent=f.name;b.onclick=()=>song(i);$("songs").append(b)});song(0)};
+au.onended=()=>song(at+1);$("prev").onclick=()=>song(at-1);$("next").onclick=()=>song(at+1);$("end").onclick=()=>{au.pause();au.currentTime=0};
+
+</script></body></html>
